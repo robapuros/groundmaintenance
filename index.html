@@ -51,6 +51,7 @@
       "datePublished": "2026-03-06"
     }
     </script>
+    
     <style>
         * {
             margin: 0;
@@ -59,176 +60,333 @@
         }
         
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            color: #e0e0e0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+            color: #1a1a1a;
             line-height: 1.6;
-            min-height: 100vh;
-            padding: 20px;
+            background: #f8f9fa;
         }
         
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        
-        header {
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 90vh;
+            min-height: 600px;
+            background: linear-gradient(rgba(45, 74, 52, 0.7), rgba(30, 50, 35, 0.8)),
+                        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2000') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
             text-align: center;
-            padding: 60px 20px 40px;
         }
         
-        h1 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            font-weight: 800;
-            color: #22c55e;
-            margin-bottom: 20px;
-            line-height: 1.2;
+        .hero-content {
+            max-width: 800px;
+            padding: 0 30px;
         }
         
-        .subtitle {
-            font-size: clamp(1.1rem, 3vw, 1.5rem);
-            color: #94a3b8;
-            margin-bottom: 10px;
-        }
-        
-        .badge {
+        .hero-badge {
             display: inline-block;
-            background: rgba(34, 197, 94, 0.1);
-            border: 2px solid #22c55e;
-            color: #22c55e;
+            background: rgba(34, 197, 94, 0.9);
+            color: white;
             padding: 8px 20px;
             border-radius: 30px;
+            font-size: 0.85rem;
             font-weight: 600;
-            font-size: 0.9rem;
-            margin-top: 20px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         
-        .chart-section {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            margin-bottom: 35px;
+            opacity: 0.95;
+        }
+        
+        .hero-cta {
+            display: inline-block;
+            background: #22c55e;
+            color: white;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(34, 197, 94, 0.4);
+        }
+        
+        .hero-cta:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(34, 197, 94, 0.5);
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Section Spacing */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2d4a34;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 50px;
+        }
+        
+        /* Data Section */
+        .data-section {
+            background: white;
+            text-align: center;
+        }
+        
+        .chart-container {
+            background: #f8f9fa;
+            border-radius: 16px;
             padding: 40px;
             margin: 40px 0;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
         }
         
-        .chart-section img {
+        .chart-container img {
             width: 100%;
             max-width: 700px;
-            height: auto;
             border-radius: 12px;
-            margin: 0 auto;
-            display: block;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
         }
         
         .chart-caption {
-            text-align: center;
-            font-size: 0.9rem;
-            color: #94a3b8;
             margin-top: 20px;
+            font-size: 0.95rem;
+            color: #64748b;
             font-style: italic;
         }
         
-        .content-section {
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 16px;
-            padding: 40px;
-            margin: 30px 0;
-            border-left: 4px solid #22c55e;
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
         }
         
-        h2 {
-            font-size: clamp(1.5rem, 4vw, 2rem);
-            color: #22c55e;
+        .benefit-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #2d4a34 0%, #3d5a44 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.4rem;
+            color: #2d4a34;
+            margin-bottom: 12px;
+        }
+        
+        .benefit-card p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+        
+        /* Split Section */
+        .split-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            background: white;
+        }
+        
+        .split-section:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .split-section:nth-child(even) .split-content {
+            order: 2;
+        }
+        
+        .split-section:nth-child(even) .split-image {
+            order: 1;
+        }
+        
+        .split-image {
+            border-radius: 16px;
+            overflow: hidden;
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        
+        .split-content h2 {
+            font-size: 2.5rem;
+            color: #2d4a34;
             margin-bottom: 20px;
         }
         
-        h3 {
-            font-size: 1.3rem;
-            color: #6366f1;
-            margin: 25px 0 15px;
-        }
-        
-        p {
+        .split-content p {
+            color: #475569;
+            font-size: 1.1rem;
             margin-bottom: 15px;
-            color: #cbd5e1;
-            font-size: 1.05rem;
         }
         
-        ul {
-            margin: 20px 0 20px 25px;
-        }
-        
-        li {
-            margin: 10px 0;
-            color: #cbd5e1;
-        }
-        
-        li strong {
-            color: #22c55e;
-        }
-        
-        .highlight-box {
-            background: rgba(99, 102, 241, 0.1);
-            border: 2px solid #6366f1;
-            border-radius: 12px;
-            padding: 25px;
+        .split-content ul {
+            list-style: none;
             margin: 25px 0;
         }
         
-        .highlight-box p {
-            margin: 0;
-            font-size: 1.1rem;
-            color: #e0e0e0;
+        .split-content li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            color: #475569;
+            font-size: 1.05rem;
         }
         
+        .split-content li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #22c55e;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        /* Career Path Cards */
+        .path-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .path-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .path-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .path-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .path-content {
+            padding: 30px;
+        }
+        
+        .path-content h3 {
+            font-size: 1.5rem;
+            color: #2d4a34;
+            margin-bottom: 10px;
+        }
+        
+        .path-salary {
+            color: #22c55e;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .path-content p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+        
+        /* CTA Section */
         .cta-section {
+            background: linear-gradient(135deg, #2d4a34 0%, #1e3223 100%);
+            color: white;
             text-align: center;
-            padding: 60px 20px;
-            margin: 40px 0;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
-            border-radius: 20px;
-            border: 2px solid #6366f1;
+            padding: 100px 20px;
         }
         
         .cta-section h2 {
-            font-size: clamp(1.8rem, 5vw, 2.5rem);
-            color: #6366f1;
+            font-size: clamp(2rem, 5vw, 3.5rem);
             margin-bottom: 20px;
         }
         
         .cta-section p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
         }
         
         .cta-button {
             display: inline-block;
-            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            background: #6366f1;
             color: white;
-            text-decoration: none;
-            padding: 18px 45px;
-            border-radius: 50px;
-            font-size: 1.2rem;
+            padding: 20px 50px;
+            font-size: 1.3rem;
             font-weight: 700;
-            transition: transform 0.3s, box-shadow 0.3s;
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.4);
         }
         
         .cta-button:hover {
+            background: #4f46e5;
             transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.6);
+            box-shadow: 0 15px 50px rgba(99, 102, 241, 0.6);
         }
         
+        /* Footer */
         footer {
-            text-align: center;
+            background: #1e3223;
+            color: #94a3b8;
             padding: 40px 20px;
-            color: #64748b;
-            font-size: 0.9rem;
+            text-align: center;
         }
         
         footer a {
-            color: #6366f1;
+            color: #22c55e;
             text-decoration: none;
         }
         
@@ -236,106 +394,203 @@
             text-decoration: underline;
         }
         
-        .emoji {
-            font-size: 1.3em;
-            margin: 0 5px;
-        }
-        
+        /* Responsive */
         @media (max-width: 768px) {
-            .chart-section {
-                padding: 20px;
+            .split-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
             }
             
-            .content-section {
-                padding: 25px;
+            .split-section:nth-child(even) .split-content,
+            .split-section:nth-child(even) .split-image {
+                order: 0;
+            }
+            
+            .split-image {
+                height: 300px;
+            }
+            
+            section {
+                padding: 50px 0;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🌱 Afraid of AI?<br>Pivot to Ground Maintenance</h1>
-            <p class="subtitle">According to Claude's latest report, it's the safest career choice.</p>
-            <span class="badge">✅ 100% AI-PROOF</span>
-        </header>
-
-        <div class="chart-section">
-            <img src="/ai-jobs-chart.jpg" alt="Claude AI Report - Occupational AI Exposure Chart">
-            <p class="chart-caption">
-                Source: Claude AI Report - March 2026<br>
-                <em>Theoretical capability and observed usage by occupational category</em>
-            </p>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">✓ 100% AI-PROOF CAREER</span>
+            <h1>Your Future in Ground Maintenance</h1>
+            <p>According to Claude AI's 2026 report, ground maintenance is the least AI-affected occupation. Real work. Real outdoors. Real career.</p>
+            <a href="#why" class="hero-cta">Explore Your Path</a>
         </div>
+    </section>
 
-        <div class="content-section">
-            <h2><span class="emoji">🎯</span> Why Ground Maintenance?</h2>
-            <p>
-                The data doesn't lie. While AI is revolutionizing computer science, business, and healthcare, 
-                ground maintenance remains beautifully, stubbornly analog.
-            </p>
+    <!-- Data Section -->
+    <section class="data-section" id="why">
+        <div class="container">
+            <h2 class="section-title">The Data Speaks for Itself</h2>
+            <p class="section-subtitle">Claude AI's occupational analysis shows ground maintenance as the most AI-resistant career path</p>
             
-            <div class="highlight-box">
-                <p><strong>The Numbers:</strong> Ground maintenance shows the lowest theoretical AI coverage across all occupational categories. 
-                Your lawn mower can't be replaced by ChatGPT. Yet.</p>
+            <div class="chart-container">
+                <img src="/ai-jobs-chart.jpg" alt="Claude AI Occupational Report - AI Coverage by Industry">
+                <p class="chart-caption">
+                    Source: Claude AI Report - March 2026<br>
+                    <em>Theoretical AI capability vs. observed usage across occupations</em>
+                </p>
             </div>
-
-            <h3>What Does a Ground Maintenance Professional Do?</h3>
-            <ul>
-                <li><strong>Mow lawns</strong> - Simple, meditative, AI-free</li>
-                <li><strong>Trim hedges</strong> - Requires human judgment (for now)</li>
-                <li><strong>Plant flowers</strong> - Robots still struggle with this</li>
-                <li><strong>Remove weeds</strong> - Satisfying and job-secure</li>
-                <li><strong>Maintain irrigation</strong> - Pipes don't care about neural networks</li>
-            </ul>
-
-            <h3>Career Outlook</h3>
-            <p>
-                <strong>Job Security:</strong> <span class="emoji">📈</span> Excellent<br>
-                <strong>AI Replacement Risk:</strong> <span class="emoji">📉</span> Minimal<br>
-                <strong>Physical Activity:</strong> <span class="emoji">💪</span> High (free gym membership!)<br>
-                <strong>Stress Level:</strong> <span class="emoji">😌</span> Low (grass doesn't have deadlines)
-            </p>
-
-            <h3>Getting Started</h3>
-            <p>Ready to embrace the outdoors? Here's your roadmap:</p>
-            <ul>
-                <li>Buy a lawn mower (gas or electric, both are AI-free)</li>
-                <li>Learn basic landscaping (YouTube tutorials, ironically)</li>
-                <li>Get comfortable with dirt under your fingernails</li>
-                <li>Start with your own yard, then offer to do the neighbors'</li>
-                <li>Scale up as AI takes everyone else's jobs</li>
-            </ul>
         </div>
+    </section>
 
-        <div class="cta-section">
-            <h2><span class="emoji">🤖</span> Wait... Not Afraid of AI?</h2>
-            <p>
-                Maybe you're one of those crazy people who thinks AI is a tool, not a threat.<br>
-                Maybe you want to <em>use</em> AI instead of running from it.
-            </p>
-            <p style="font-size: 1.4rem; font-weight: 600; margin: 30px 0;">
-                Then skip the lawn mower.
-            </p>
-            <a href="https://vibecodingclaude.com/en/" class="cta-button">
-                Start Vibe Coding Instead →
-            </a>
-            <p style="margin-top: 25px; font-size: 1rem; color: #94a3b8;">
-                Learn to code with AI. Build things. Actually enjoy it.
-            </p>
+    <!-- Benefits Section -->
+    <section style="background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center;">Why Ground Maintenance?</h2>
+            <p class="section-subtitle" style="text-align: center;">Real benefits of working outdoors</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌳</div>
+                    <h3>Work Outdoors</h3>
+                    <p>Escape the cubicle. Fresh air, sunshine, and natural environments every day.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">💪</div>
+                    <h3>Stay Active</h3>
+                    <p>Physical work keeps you healthy. No gym membership needed when your job is the workout.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>See Results</h3>
+                    <p>Immediate, visible impact. Transform messy spaces into beautiful landscapes.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔒</div>
+                    <h3>Job Security</h3>
+                    <p>AI can't mow lawns (yet). Robots struggle with uneven terrain and complex plant care.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">📈</div>
+                    <h3>Growing Demand</h3>
+                    <p>Property values rise with good landscaping. Consistent, year-round work available.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">🚀</div>
+                    <h3>Own Your Business</h3>
+                    <p>Low startup costs. Easy to scale from solo operation to full landscaping company.</p>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <footer>
-            <p>
-                <strong>Disclaimer:</strong> This site is satire. Ground maintenance is a real, respectable career. 
-                But if you're here because of a meme, maybe check out 
-                <a href="https://vibecodingclaude.com/en/">vibecodingclaude.com</a> instead.
-            </p>
-            <p style="margin-top: 20px;">
-                Built with <span class="emoji">💜</span> (and Claude AI, ironically) | 
-                <a href="https://vibecodingclaude.com/en/">Vibe Coding Claude</a>
-            </p>
-        </footer>
-    </div>
+    <!-- Getting Started -->
+    <section>
+        <div class="container">
+            <div class="split-section">
+                <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=1000');"></div>
+                <div class="split-content">
+                    <h2>Getting Started</h2>
+                    <p>Breaking into ground maintenance is straightforward. No degree required—just willingness to learn and work hard.</p>
+                    <ul>
+                        <li>Start with basic lawn mowing (own yard, then neighbors)</li>
+                        <li>Invest in quality tools (mower, trimmer, blower)</li>
+                        <li>Learn plant identification and care basics</li>
+                        <li>Get licensed (business license, insurance)</li>
+                        <li>Build portfolio with before/after photos</li>
+                        <li>Scale up as you gain experience</li>
+                    </ul>
+                    <p style="margin-top: 20px; font-weight: 600; color: #2d4a34;">Initial investment: $500-$2,000 for basic equipment</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section style="background: #f8f9fa;">
+        <div class="container">
+            <div class="split-section">
+                <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1592150621744-aca64f48394a?q=80&w=1000');"></div>
+                <div class="split-content">
+                    <h2>Essential Skills</h2>
+                    <p>Ground maintenance requires a blend of physical ability, attention to detail, and customer service.</p>
+                    <ul>
+                        <li>Equipment operation (mowers, trimmers, edgers)</li>
+                        <li>Plant care knowledge (watering, pruning, fertilizing)</li>
+                        <li>Basic landscaping design principles</li>
+                        <li>Safety protocols and proper lifting techniques</li>
+                        <li>Time management and route planning</li>
+                        <li>Customer communication and reliability</li>
+                    </ul>
+                    <p style="margin-top: 20px; font-weight: 600; color: #2d4a34;">Most skills learned on the job in first 3-6 months</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Paths -->
+    <section>
+        <div class="container">
+            <h2 class="section-title" style="text-align: center;">Career Paths</h2>
+            <p class="section-subtitle" style="text-align: center;">Multiple ways to grow in this industry</p>
+            
+            <div class="path-grid">
+                <div class="path-card">
+                    <div class="path-image" style="background-image: url('https://images.unsplash.com/photo-1592417817038-d13e0a495d72?q=80&w=600');"></div>
+                    <div class="path-content">
+                        <h3>Lawn Care Technician</h3>
+                        <p class="path-salary">$35K - $50K/year</p>
+                        <p>Entry-level position. Mowing, trimming, and basic maintenance for residential and commercial properties.</p>
+                    </div>
+                </div>
+                
+                <div class="path-card">
+                    <div class="path-image" style="background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=600');"></div>
+                    <div class="path-content">
+                        <h3>Landscape Designer</h3>
+                        <p class="path-salary">$45K - $75K/year</p>
+                        <p>Create beautiful outdoor spaces. Plan layouts, select plants, oversee installation projects.</p>
+                    </div>
+                </div>
+                
+                <div class="path-card">
+                    <div class="path-image" style="background-image: url('https://images.unsplash.com/photo-1585159812596-fac104f2e8ed?q=80&w=600');"></div>
+                    <div class="path-content">
+                        <h3>Business Owner</h3>
+                        <p class="path-salary">$60K - $150K+/year</p>
+                        <p>Run your own landscaping company. Manage crews, handle clients, scale operations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reality Check / Twist CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Wait... Do You Actually Want This?</h2>
+            <p>Ground maintenance is a legitimate, respectable career. But let's be honest—<br>are you <em>really</em> afraid of AI, or just curious about what it can do?</p>
+            <p style="font-size: 1.5rem; font-weight: 600; margin: 40px 0;">Maybe you don't need to run from AI.</p>
+            <p style="font-size: 1.2rem; margin-bottom: 50px;">Maybe you just need to learn how to <em>work with it</em>.</p>
+            <a href="https://vibecodingclaude.com/en/" class="cta-button">Start Vibe Coding Instead →</a>
+            <p style="margin-top: 30px; font-size: 1rem; opacity: 0.8;">Learn to code with AI. Build things. Actually enjoy it.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            <strong>Disclaimer:</strong> This site started as satire based on Claude AI's March 2026 jobs report, but ground maintenance is a real, honorable career.<br>
+            If you're genuinely interested, pursue it! If you're here for the meme, check out <a href="https://vibecodingclaude.com/en/">vibecodingclaude.com</a>.
+        </p>
+        <p style="margin-top: 20px;">
+            Built with 💜 (and Claude AI, ironically) | <a href="https://vibecodingclaude.com/en/">Vibe Coding Claude</a>
+        </p>
+    </footer>
 </body>
 </html>
